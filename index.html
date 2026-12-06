@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REKOMENDASI JURUSAN - Pemetaan SNBT & Kepribadian</title>
+    <!-- Google Fonts: Montserrat, Bebas Neue, Abril Fatface, Playfair Display, Archivo Narrow -->
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Narrow:wght@400;600&family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="overlay"></div>
+
+    <header class="hero">
+        <div class="container">
+            <span class="pill-tag">Penerapan Relasi & Fungsi</span>
+            <h1>REKOMENDASI JURUSAN</h1>
+            <p>Temukan program studi unggulan melalui kepribadian dan target SNBT</p>
+            
+            <nav class="nav-tabs">
+                <button class="tab-btn active" onclick="switchPage('tujuan')">🌐 1. Konsep & Tujuan</button>
+                <button class="tab-btn" onclick="switchPage('analisis')">🎯 2. Diagnostik & Pemetaan</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- HALAMAN 1: TUJUAN & KONSEP RELASI FUNGSI -->
+        <section id="page-tujuan" class="page-content">
+            <div class="card info-tujuan">
+                <h3>🌐 Fungsi & Tujuan Pembuatan Web Ini</h3>
+                <p>Website "Diagnostik Kepribadian & Peluang SNBT" dibuat untuk membantu siswa dan siswi lulusan SMA/SMK sederajat yang masih bingung dalam menentukan jurusan kuliah. Melalui website ini, pengguna dapat mengenali potensi diri sekaligus memperoleh gambaran jurusan yang sesuai dengan kemampuan akademik, minat, hobi, kepribadian, dan pengalaman yang dimiliki.</p>
+                
+                <ul class="tujuan-list">
+                    <li><strong>Membantu Menentukan Jurusan Kuliah:</strong> Memberikan rekomendasi jurusan berdasarkan nilai SNBT dari hasil try out maupun pengalaman mengikuti SNBT pada tahun sebelumnya.</li>
+                    <li><strong>Memberikan Gambaran Peluang SNBT:</strong> Membantu pengguna memperkirakan kesesuaian nilai yang dimiliki dengan pilihan program studi dan perguruan tinggi sebagai bahan pertimbangan.</li>
+                    <li><strong>Mengenali Kepribadian dan Potensi Diri:</strong> Mempertimbangkan karakteristik kepribadian pengguna agar jurusan yang dipilih sesuai dengan kecenderungan dan potensi yang dimiliki.</li>
+                    <li><strong>Menyesuaikan Jurusan dengan Hobi dan Minat:</strong> Membantu pengguna menemukan bidang pendidikan yang sesuai dengan hal-hal yang disukai.</li>
+                    <li><strong>Mempertimbangkan Pengalaman Pribadi:</strong> Menggunakan pengalaman dan aktivitas yang pernah dilakukan sebagai pertimbangan tambahan dalam mengenali bidang yang paling diminati.</li>
+                    <li><strong>Meningkatkan Keyakinan dalam Memilih Jurusan:</strong> Memberikan gambaran dan referensi yang lebih terarah agar siswa dan siswi lebih percaya diri dalam menentukan pilihan pendidikan untuk masa depan.</li>
+                </ul>
+
+                <p style="margin-top: 16px; font-size: 0.95rem; color: var(--text-dark); border-top: 1.5px solid #d7ccc8; padding-top: 12px; font-family: 'Archivo Narrow', sans-serif;">
+                    <em>Dengan menggabungkan nilai akademik, kepribadian, hobi, minat, dan pengalaman, website ini diharapkan dapat menjadi media pendukung bagi calon mahasiswa dalam memilih jurusan yang lebih sesuai dengan dirinya. Hasil rekomendasi merupakan bahan pertimbangan dan bukan jaminan kelulusan SNBT.</em>
+                </p>
+
+                <button class="btn-primary" style="margin-top: 20px;" onclick="switchPage('analisis')">Mulai Cek Jurusan Sekarang &rarr;</button>
+            </div>
+        </section>
+
+        <!-- HALAMAN 2: DIAGNOSTIK & REKOMENDASI -->
+        <section id="page-analisis" class="page-content hidden">
+            <div class="card form-section">
+                <h2>1. Masukkan Profil & Skor UTBK-SNBT</h2>
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label for="skorSnbt">Skor Tryout / Target UTBK-SNBT (200 - 1000):</label>
+                        <input type="number" id="skorSnbt" min="200" max="1000" value="700">
+                        <input type="range" id="skorRange" min="200" max="1000" value="700">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="filterFakultas">Filter Rumpun Fakultas</label>
+                        <select id="filterFakultas">
+                            <option value="Semua">Semua Fakultas (Universal)</option>
+                            <option value="Fakultas Hukum (FH)">1. Fakultas Hukum (FH)</option>
+                            <option value="Fakultas Ekonomi dan Bisnis (FEB)">2. Fakultas Ekonomi & Bisnis (FEB)</option>
+                            <option value="Fakultas Kedokteran dan Ilmu Kesehatan (FKIK)">3. Fakultas Kedokteran & Kesehatan (FKIK)</option>
+                            <option value="Fakultas Keguruan dan Ilmu Pendidikan (FKIP)">4. Fakultas Keguruan & Pendidikan (FKIP)</option>
+                            <option value="Fakultas Pertanian & Peternakan (FAPERTA)">5. Fakultas Pertanian & Peternakan</option>
+                            <option value="Fakultas Sains dan Teknologi (FST)">6. Fakultas Sains & Teknologi (FST)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h2>2. Pilih Karakteristik & Tag Kepribadian</h2>
+                <p class="sub-label">Klik kata kunci yang merepresentasikan dirimu untuk fungsi pemetaan:</p>
+                <div class="tags-container" id="tagsContainer">
+                    <button type="button" class="tag-btn" data-tag="logika">Suka Logika & Angka</button>
+                    <button type="button" class="tag-btn" data-tag="coding">Coding & Teknologi</button>
+                    <button type="button" class="tag-btn" data-tag="debat">Suka Debat & Kritis</button>
+                    <button type="button" class="tag-btn" data-tag="curhat">Pendengar Curhat & Empati</button>
+                    <button type="button" class="tag-btn" data-tag="bisnis">Bisnis & Kepemimpinan</button>
+                    <button type="button" class="tag-btn" data-tag="teliti">Teliti & Keuangan</button>
+                    <button type="button" class="tag-btn" data-tag="sabar">Sabar & Mengajar</button>
+                    <button type="button" class="tag-btn" data-tag="alam">Nature Lover / Alam</button>
+                </div>
+
+                <!-- TAMBAHAN NOMOR 3: INPUT HOBI & PENGALAMAN PRIBADI -->
+                <div class="input-group" style="margin-top: 22px;">
+                    <h2>3. Ketik Hobi & Pengalaman Pribadimu</h2>
+                    <p class="sub-label">Ceritakan hobi, kebiasaan, atau pengalamanmu sehari-hari (misal: suka ngoprek komputer, baca novel, atau ikut organisasi):</p>
+                    <textarea id="ceritaHobi" rows="3" placeholder="Tuliskan hobi atau pengalaman pribadimu di sini..."></textarea>
+                </div>
+
+                <button id="btnCari" class="btn-primary">Jalankan Fungsi Pemetaan Jurusan</button>
+            </div>
+
+            <section id="hasilSection" class="hasil-section hidden">
+                <div class="section-header">
+                    <h2>Hasil Pemetaan Kodomain Jurusan</h2>
+                    <p id="ringkasanSkor"></p>
+                </div>
+                <div id="daftarHasil" class="grid-3"></div>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        <p>REKOMENDASI JURUSAN - Penerapan Relasi & Fungsi &copy; 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
